@@ -58,7 +58,7 @@ export default function ShowResult({
         frame = requestAnimationFrame(animate);
       } else {
         stopRoll();
-        setPhrase(getShowPhrase(target));
+        setPhrase(getShowPhrase(target, result.queueId));
         setRevealed(true);
 
         if (sound) revealSound();
@@ -71,7 +71,7 @@ export default function ShowResult({
       cancelAnimationFrame(frame);
       stopRoll();
     };
-  }, [result.score, cycle, sound]);
+  }, [result.score, result.queueId, cycle, sound]);
 
   async function replay() {
     await unlockShowAudio();
@@ -116,7 +116,7 @@ export default function ShowResult({
         unoptimized
       />
 
-      <span className="party-eyebrow">KANTOU SHOW EXPERIENCE</span>
+      <span className="party-eyebrow">JURADO KANTOU</span>
 
       <h2>
         {result.score === null || revealed
@@ -161,14 +161,14 @@ export default function ShowResult({
             </div>
           )}
 
-          <h3>Estabilidade vocal</h3>
+          <h3>Nota da festa</h3>
 
           <div className="show-score-track">
             <div style={{width: `${value}%`}} />
           </div>
 
           <small>
-            Indicador de estabilidade da voz.
+            Nota recreativa baseada na estabilidade da voz captada.
             Não representa uma nota geral de afinação.
           </small>
 

@@ -101,7 +101,7 @@ const groups = [
   }
 ];
 
-export function getShowPhrase(score: number) {
+export function getShowPhrase(score: number, seed = "") {
   const value = Math.round(Math.max(0, Math.min(100, score)));
 
   const group = [...groups].reverse().find(
@@ -109,6 +109,6 @@ export function getShowPhrase(score: number) {
   ) ?? groups[0];
 
   return group.phrases[
-    Math.floor(Math.random() * group.phrases.length)
+    Math.floor((Array.from(seed).reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0, 2166136261) % 10000 / 10000) * group.phrases.length)
   ];
 }
