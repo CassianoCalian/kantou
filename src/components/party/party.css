@@ -1,0 +1,999 @@
+.party-shell {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #241b2a, #0c0b0e 60%);
+  color: #f6f0e7;
+  padding: 24px clamp(16px, 4vw, 60px);
+}
+
+.party-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.party-brand {
+  color: #c6a46b;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.party-brand span {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.party-back, .party-connection {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.party-connection { color: #80cda3; }
+
+.party-card {
+  border: 1px solid #c6a46b25;
+  background: #151218;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.party-card h1 {
+  font-family: var(--display, Georgia);
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  margin: 10px 0;
+}
+
+.party-card h2 {
+  font-size: 21px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.party-card p {
+  color: #b3a9a0;
+  font-size: 14px;
+  margin: 8px 0 15px;
+}
+
+.party-eyebrow {
+  display: block;
+  color: #c6a46b;
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.party-entry {
+  max-width: 480px;
+  margin: 55px auto;
+  padding: 30px;
+}
+
+.party-entry > svg {
+  color: #c6a46b;
+  margin-bottom: 22px;
+}
+
+.party-entry form {
+  display: grid;
+  gap: 12px;
+}
+
+.party-entry label {
+  font-size: 12px;
+  color: #c6a46b;
+}
+
+.party-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 10px;
+  background: #0c0b0e;
+  margin: 24px 0;
+}
+
+.party-tabs button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.party-tabs .selected {
+  background: #302439;
+  color: #c6a46b;
+}
+
+.party-shell input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  background: #0c0b0e;
+  color: #f6f0e7;
+  border: 1px solid #c6a46b35;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.party-gold, .party-outline {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.party-gold {
+  background: #c6a46b;
+  color: #0c0b0e;
+}
+
+.party-outline {
+  border: 1px solid #c6a46b55;
+  color: #c6a46b;
+}
+
+.party-shell button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.party-shell :is(button, a, input):focus-visible {
+  outline: 2px solid #c6a46b;
+  outline-offset: 3px;
+}
+
+.party-room-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.party-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: 20px;
+}
+
+.party-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.party-stage {
+  aspect-ratio: 16 / 9;
+  background: #080709;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.party-stage iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.party-stage-empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  height: 100%;
+  color: #c6a46b;
+}
+
+.party-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.party-search {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.party-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #ffffff0b;
+}
+
+.party-track-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.party-track-info strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.party-track-info small {
+  color: #b3a9a0;
+  font-size: 11px;
+}
+
+.party-thumbnail {
+  width: 100px;
+  flex-shrink: 0;
+  aspect-ratio: 16 / 9;
+  background-position: center;
+  background-size: cover;
+  border-radius: 7px;
+}
+
+.party-number, .party-icon-button {
+  color: #c6a46b;
+  font-size: 12px;
+}
+
+.party-invite { text-align: center; }
+
+.party-invite h2 {
+  font-size: 32px;
+  color: #c6a46b;
+  letter-spacing: 6px;
+}
+
+.party-qr {
+  width: min(190px, 100%);
+  aspect-ratio: 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  margin: 20px auto;
+  border-radius: 10px;
+}
+
+.party-invite input {
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.party-member {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff0b;
+}
+
+.party-member small {
+  margin-left: auto;
+  color: #c6a46b;
+}
+
+.party-feedback {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  left: 20px;
+  max-width: 500px;
+  margin-left: auto;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  background: #302439;
+  border: 1px solid #c6a46b;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.party-footer {
+  text-align: center;
+  color: #817883;
+  font-size: 11px;
+  padding: 35px 0 10px;
+}
+
+@media (max-width: 850px) {
+  .party-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .party-card {
+    padding: 16px;
+  }
+
+  .party-shell {
+    padding: 16px;
+  }
+
+  .party-thumbnail {
+    width: 75px;
+  }
+
+  .party-track .party-outline {
+    padding: 9px;
+  }
+}
+/* KANTOU PARTY 2.0 */
+
+.party-smart-player,
+.party-youtube,
+.party-youtube iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.party-smart-player {
+  position: relative;
+}
+
+.party-player-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #151218;
+  color: #c6a46b;
+}
+
+.party-countdown {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at center, #3d2943, #0c0b0e 75%
+  );
+  padding: 20px;
+  text-align: center;
+}
+
+.party-countdown > span {
+  color: #c6a46b;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.party-countdown > strong {
+  font-family: Georgia, serif;
+  font-size: clamp(55px, 10vw, 130px);
+  font-weight: 400;
+  line-height: 1.4;
+  color: #c6a46b;
+}
+
+.party-countdown h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 3vw, 38px);
+}
+
+.party-settings label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #ffffff0b;
+}
+
+.party-settings input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #c6a46b;
+}
+
+.party-settings select {
+  background: #0c0b0e;
+  border: 1px solid #c6a46b55;
+  border-radius: 8px;
+  padding: 9px;
+  color: #f6f0e7;
+}
+
+.party-reorder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.party-reorder button {
+  min-width: 26px;
+  min-height: 26px;
+  border: 1px solid #c6a46b30;
+  border-radius: 6px;
+}
+
+.party-upcoming {
+  display: grid;
+  gap: 6px;
+  padding: 15px;
+  border: 1px solid #c6a46b30;
+  background: #241b2a;
+  border-radius: 10px;
+  margin: 14px 0;
+}
+
+.party-upcoming span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #c6a46b;
+}
+
+.party-upcoming small {
+  color: #c6a46b;
+}
+
+.party-tv-mode .party-room-heading,
+.party-tv-mode .party-settings,
+.party-tv-mode .party-grid > .party-column:first-child > .party-card:not(:first-child),
+.party-tv-mode .party-grid > aside > .party-card:not(.party-invite),
+.party-tv-mode .party-grid > aside > button {
+  display: none;
+}
+
+.party-tv-mode .party-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+}
+
+.party-tv-mode .party-stage {
+  max-height: 76vh;
+  margin: 10px auto;
+}
+
+@media (max-width: 850px) {
+  .party-tv-mode .party-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* KANTOU AUTOPLAY FIX */
+
+.party-countdown-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.party-autoplay-notice {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  width: min(90%, 420px);
+  padding: 16px;
+  background: #151218f5;
+  border: 1px solid #c6a46b55;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.party-autoplay-notice button {
+  background: #c6a46b;
+  color: #0c0b0e;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.party-autoplay-notice small {
+  display: block;
+  color: #f6f0e7;
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+/* KANTOU VOICE LAB V3 */
+
+.kantou-voice-lab {
+  display: grid;
+  gap: 12px;
+}
+
+.kantou-voice-lab h2,
+.kantou-voice-lab p {
+  margin: 0;
+}
+
+.kantou-voice-lab label,
+.kantou-voice-lab small {
+  color: #b3a9a0;
+  font-size: 12px;
+}
+
+.kantou-voice-lab select {
+  width: 100%;
+  min-width: 0;
+  color: #f6f0e7;
+  background: #0c0b0e;
+  border: 1px solid #c6a46b40;
+  border-radius: 9px;
+  padding: 12px;
+}
+
+.kantou-switch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ffffff0b;
+}
+
+.kantou-switch input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #c6a46b;
+}
+
+.kantou-meter-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #c6a46b;
+}
+
+.kantou-meter {
+  height: 12px;
+  border-radius: 5px;
+  background: #302439;
+  overflow: hidden;
+}
+
+.kantou-meter > div {
+  height: 100%;
+  background: linear-gradient(
+    90deg, #65435f, #c6a46b, #e5d5b8
+  );
+  transition: width 100ms linear;
+}
+
+.kantou-voice-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.kantou-voice-stats > div {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: #1d1924;
+  border: 1px solid #ffffff08;
+  border-radius: 10px;
+}
+
+.kantou-voice-stats strong {
+  color: #c6a46b;
+  font-size: 15px;
+}
+
+.kantou-history-list {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.kantou-history-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #ffffff0b;
+}
+
+.kantou-history-item > div {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.kantou-history-item strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.kantou-history-item small {
+  font-size: 11px;
+  color: #b3a9a0;
+}
+
+.kantou-score {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.kantou-score strong {
+  color: #c6a46b;
+  font-size: 22px;
+}
+
+.kantou-rank {
+  color: #c6a46b;
+  font-size: 23px;
+  font-family: Georgia, serif;
+}
+
+/* KANTOU HDMI STAGE */
+
+.kantou-hdmi-placeholder {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #1d1924;
+  border: 1px solid #c6a46b40;
+  border-radius: 14px;
+  color: #c6a46b;
+  text-align: center;
+}
+
+.kantou-hdmi-message {
+  width: 100%;
+  color: #c6a46b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* KANTOU OFFICIAL STAGE */
+
+.kantou-stage-manager,
+.kantou-stage-pairing,
+.kantou-stage-device {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kantou-stage-device {
+  padding: 16px;
+  background: #1d1924;
+  border: 1px solid #c6a46b30;
+  border-radius: 12px;
+}
+
+.kantou-stage-screen {
+  min-height: 100dvh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 28px;
+  gap: 16px;
+  background:
+    radial-gradient(ellipse at top, #2c2033, transparent 65%),
+    #0c0b0e;
+  color: #f6f0e7;
+  overflow: auto;
+}
+
+.kantou-stage-top,
+.kantou-stage-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.kantou-stage-actions span {
+  color: #c6a46b;
+  font-size: 12px;
+}
+
+.kantou-stage-idle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+  padding: 24px;
+}
+
+.kantou-stage-idle svg,
+.kantou-stage-entry > svg {
+  color: #c6a46b;
+}
+
+.kantou-stage-idle h1 {
+  font-size: clamp(32px, 5vw, 80px);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.kantou-stage-idle p {
+  color: #a79c91;
+}
+
+.kantou-stage-entry {
+  width: min(100%, 480px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kantou-stage-entry form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kantou-stage-live {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kantou-stage-song {
+  text-align: center;
+}
+
+.kantou-stage-song span {
+  color: #c6a46b;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.kantou-stage-song h1 {
+  font-size: clamp(18px, 2.5vw, 36px);
+  font-weight: 500;
+}
+
+.kantou-stage-song p {
+  color: #c6a46b;
+}
+
+.kantou-stage-video {
+  flex: 1;
+  min-height: 240px;
+  width: 100%;
+  position: relative;
+  background: #080709;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.kantou-stage-notice {
+  text-align: center;
+  color: #c6a46b;
+  font-size: 13px;
+}
+
+.kantou-stage-screen button:focus-visible {
+  outline: 3px solid #c6a46b;
+  outline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+  .kantou-stage-screen {
+    padding: 12px;
+  }
+
+  .kantou-stage-top {
+    flex-wrap: wrap;
+  }
+}
+
+/* KANTOU FINAL EXPERIENCE */
+
+.kantou-interlude {
+  flex: 1;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+  padding: 32px;
+  animation: kantou-appear 600ms ease-out;
+}
+
+.kantou-interlude-orbit {
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 1px solid #c6a46b80;
+  color: #c6a46b;
+  background: #1d1924;
+  box-shadow: 0 0 60px #c6a46b20;
+  animation: kantou-pulse 2s ease-in-out infinite;
+}
+
+.kantou-interlude > span {
+  color: #c6a46b;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.kantou-interlude h1 {
+  font-size: clamp(32px, 6vw, 84px);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.kantou-interlude-song {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #f6f0e7;
+  max-width: 100%;
+}
+
+.kantou-interlude-song strong {
+  overflow-wrap: anywhere;
+}
+
+.kantou-interlude p {
+  color: #c6a46b;
+  font-size: clamp(18px, 3vw, 32px);
+}
+
+.kantou-interlude small {
+  color: #a79c91;
+}
+
+.kantou-install-banner {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  max-width: calc(100vw - 40px);
+  border: 1px solid #c6a46b60;
+  border-radius: 16px;
+  background: #1d1924;
+  color: #f6f0e7;
+  box-shadow: 0 12px 50px #0008;
+}
+
+.kantou-install-banner > svg {
+  color: #c6a46b;
+  flex-shrink: 0;
+}
+
+.kantou-install-banner small {
+  display: block;
+  color: #a79c91;
+  font-size: 12px;
+}
+
+.kantou-install-banner button {
+  padding: 10px;
+  border-radius: 8px;
+  color: #c6a46b;
+}
+
+.kantou-install-banner button:first-of-type {
+  background: #c6a46b;
+  color: #0c0b0e;
+  font-weight: 600;
+}
+
+.party-shell button:focus-visible,
+.kantou-stage-screen button:focus-visible,
+.party-shell input:focus-visible,
+.kantou-stage-screen input:focus-visible,
+.party-shell select:focus-visible,
+.kantou-install-banner button:focus-visible {
+  outline: 3px solid #c6a46b;
+  outline-offset: 4px;
+}
+
+.kantou-stage-screen button {
+  min-height: 44px;
+}
+
+.kantou-stage-screen:fullscreen {
+  width: 100vw;
+  height: 100vh;
+}
+
+@keyframes kantou-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kantou-pulse {
+  0%, 100% {
+    box-shadow: 0 0 30px #c6a46b15;
+  }
+  50% {
+    box-shadow: 0 0 70px #c6a46b35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kantou-interlude,
+  .kantou-interlude-orbit {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .kantou-install-banner {
+    right: 12px;
+    left: 12px;
+    max-width: none;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .kantou-interlude {
+    padding: 16px;
+  }
+}
+
+/* KANTOU FINAL CATALOG */
+
+.kantou-party-catalog {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  margin: 16px 0;
+  border: 1px solid #c6a46b35;
+  background: #0c0b0e;
+  border-radius: 14px;
+}
+
+.kantou-party-catalog .party-track {
+  min-width: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid #c6a46b18;
+}
+
+.kantou-party-catalog small {
+  color: #b3a79b;
+  line-height: 1.5;
+}
+
+.kantou-catalog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kantou-direct-search {
+  font-size: 13px;
+  color: #b3a79b;
+  margin: 16px 0 8px;
+}

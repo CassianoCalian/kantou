@@ -1,0 +1,170 @@
+.kantou-picker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #080709d9;
+}
+
+.kantou-picker {
+  width: min(760px, 100%);
+  max-height: 88vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #151218;
+  border: 1px solid #c6a46b55;
+  border-radius: 22px;
+  box-shadow: 0 25px 80px #0008;
+  padding: 26px;
+  color: #f6f0e7;
+  animation: kantou-picker-enter .2s ease-out;
+}
+
+.kantou-picker-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #c6a46b25;
+}
+
+.kantou-picker-header h2 {
+  font-family: var(--display);
+  font-size: clamp(25px, 4vw, 38px);
+  margin: 6px 0;
+}
+
+.kantou-picker-header p {
+  color: #b3a9a0;
+  font-size: 14px;
+}
+
+.kantou-picker-header button {
+  padding: 8px;
+  color: #c6a46b;
+  cursor: pointer;
+}
+
+.kantou-video-list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.kantou-video-card {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #ffffff0c;
+  background: #1d1924;
+  border-radius: 13px;
+}
+
+.kantou-video-thumbnail {
+  width: 170px;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background-color: #302439;
+  background-position: center;
+  background-size: cover;
+  position: relative;
+}
+
+.kantou-video-thumbnail span {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: #000d;
+  color: white;
+  font-size: 11px;
+}
+
+.kantou-video-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.kantou-video-info h3 {
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.kantou-video-info p {
+  color: #b3a9a0;
+  font-size: 12px;
+  margin: 5px 0 12px;
+}
+
+.kantou-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kantou-video-actions button {
+  font-size: 11px;
+  padding: 9px 12px;
+}
+
+.kantou-picker-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #b3a9a0;
+  padding-top: 10px;
+}
+
+.kantou-picker button:focus-visible {
+  outline: 2px solid #c6a46b;
+  outline-offset: 4px;
+}
+
+@keyframes kantou-picker-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .kantou-picker-overlay {
+    padding: 8px;
+  }
+
+  .kantou-picker {
+    padding: 16px;
+    max-height: 92vh;
+    border-radius: 16px;
+  }
+
+  .kantou-video-card {
+    gap: 10px;
+    padding: 9px;
+  }
+
+  .kantou-video-thumbnail {
+    width: 105px;
+  }
+
+  .kantou-video-info h3 {
+    font-size: 12px;
+  }
+
+  .kantou-video-actions button {
+    padding: 7px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kantou-picker {
+    animation: none;
+  }
+}

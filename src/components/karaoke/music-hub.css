@@ -1,0 +1,109 @@
+.kh-hub {
+  max-width: 100%;
+}
+
+.kh-grid {
+  margin-top: 24px;
+  align-items: start;
+}
+
+.kh-source {
+  border: 1px solid #c6a46b35;
+  background: #0c0b0e;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.kh-source strong {
+  display: block;
+  color: #c6a46b;
+  margin-bottom: 8px;
+}
+
+.kh-source small {
+  display: block;
+  color: #a79c91;
+  line-height: 1.6;
+}
+
+.kh-pagination, .kh-player-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.kh-pagination button,
+.kh-player-header button {
+  padding: 10px 14px;
+  border: 1px solid #c6a46b40;
+  border-radius: 8px;
+  color: #c6a46b;
+}
+
+.kh-pagination button:disabled {
+  opacity: .3;
+}
+
+.kh-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0c0b0e;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.kh-stage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+
+.kh-stage .party-smart-player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.kh-hub details {
+  color: #a79c91;
+  font-size: 13px;
+}
+
+.kh-hub details a {
+  display: block;
+  margin-top: 12px;
+  color: #c6a46b;
+}
+/* KANTOU UNIVERSAL SEARCH */
+
+.kh-search-actions {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.kh-search-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  white-space: normal;
+}
+
+.kh-search-actions button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.kh-search-source {
+  display: block;
+  color: #c6a46b;
+  letter-spacing: .12em;
+  font-size: 10px;
+  margin: 12px 0;
+}
