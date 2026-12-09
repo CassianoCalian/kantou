@@ -67,6 +67,7 @@ export default function KaraokeApp() {
   const [current, setCurrent] = useState<Song | null>(null);
   const [message, setMessage] = useState("");
   const [ready, setReady] = useState(false);
+  const [queueOpen, setQueueOpen] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -233,7 +234,7 @@ export default function KaraokeApp() {
   }
 
   return (
-    <div className={"app-shell " + (section === "Modo TV" ? "tv-mode" : "")}>
+    <div className={"app-shell " + (section === "Modo TV" ? "tv-mode " : "") + (queueOpen ? "queue-open" : "queue-closed")}>
       <aside className="sidebar">
         <Brand />
 
@@ -256,7 +257,7 @@ export default function KaraokeApp() {
         <div className="sidebar-edition">
           <Mic size={25} strokeWidth={1.2} />
           <span>KANTOU, BRILHOU!</span>
-          <strong>ON STAGE</strong>
+          <strong>LIVE<br />EXPERIENCE</strong>
           <small>Desenvolvido por Cassiano Calian</small>
         </div>
       </aside>
@@ -266,38 +267,65 @@ export default function KaraokeApp() {
           <div className="breadcrumb">
             Karaokê <ChevronRight size={13} /> {section}
           </div>
-          <span className="edition">RÉVEILLON 2027</span>
+          <div className="premium-top-actions">
+  <a href="/music" aria-label="Biblioteca musical">
+    <Search size={19} />
+  </a>
+  <button
+    className="premium-queue-toggle"
+    aria-expanded={queueOpen}
+    onClick={() => setQueueOpen(previous => !previous)}
+  >
+    <ListMusic size={20} /> Fila <span>{queue.length}</span>
+  </button>
+</div>
         </header>
 
         {section === "Início" && (
           <>
-            <section className="welcome">
-              <div className="welcome-content">
-                <span className="eyebrow">KANTOU, BRILHOU!</span>
-                <h1>O palco é <em>seu.</em></h1>
-                <p>Escolha sua música. Viva o seu momento.</p>
+                        <section className="welcome premium-hero">
+  <div className="premium-beam beam-one" aria-hidden="true" />
+  <div className="premium-beam beam-two" aria-hidden="true" />
+  <div className="premium-smoke" aria-hidden="true" />
+  <div className="premium-microphone" aria-hidden="true" />
+  <div className="welcome-content">
+    <span className="premium-kicker">
+      <Mic size={15} /> KANTOU LIVE EXPERIENCE
+    </span>
+    <h1>Sua voz.<br /><em>Seu show.</em></h1>
+    <p>Toda noite merece uma grande apresentação.</p>
 
-                <form className="search-box" onSubmit={event => {
-                  event.preventDefault();
-                  searchMusic(query);
-                }}>
-                  <Search size={21} />
-                  <input
-                    value={query}
-                    onChange={event => setQuery(event.target.value)}
-                    placeholder="Música ou artista..."
-                    aria-label="Buscar música ou artista"
-                  />
-                  <button className="gold-button" type="submit">
-                    Buscar <ArrowUpRight size={16} />
-                  </button>
-                </form>
+    <div className="premium-hero-actions">
+      <a href="/party?join=1" className="gold-button">
+        <Users size={19} /> Entrar na festa
+      </a>
+      <a href="/party" className="outline-button">
+        <Mic size={19} /> Criar uma festa
+      </a>
+    </div>
 
-                <small className="search-note">
-                  Explore a biblioteca musical do Kantou
-                </small>
-              </div>
-            </section>
+    <form className="search-box" onSubmit={event => {
+      event.preventDefault();
+      searchMusic(query);
+    }}>
+      <Search size={21} />
+      <input
+        value={query}
+        onChange={event => setQuery(event.target.value)}
+        placeholder="Qual música você quer cantar?"
+        aria-label="Buscar música ou artista"
+      />
+      <button className="gold-button" type="submit">
+        Buscar <ArrowUpRight size={16} />
+      </button>
+    </form>
+
+    <div className="premium-library-info">
+      <span><Music size={14} /> 20 mil músicas no catálogo</span>
+      <a href="/music">Explorar biblioteca <ChevronRight size={14} /></a>
+    </div>
+  </div>
+</section>
 
             <div className="section-title">
               <div>
@@ -412,7 +440,7 @@ export default function KaraokeApp() {
           <section className="panel feature-panel">
             <Trophy size={48} strokeWidth={1} />
             <h2>Estrelas da noite.</h2>
-            <p>Disponível após a implementação da avaliação vocal.</p>
+            <p>Acompanhe o histórico e os resultados disponíveis na sua festa.</p><a href="/party" className="gold-button">Abrir minha festa</a>
           </section>
         )}
 
@@ -492,11 +520,12 @@ export default function KaraokeApp() {
         </footer>
       </main>
 
-      <aside className="queue-panel">
+      <aside className="queue-panel" aria-label="Fila da noite">
         <div className="queue-title">
           <ListMusic size={22} />
           <h2>Fila da noite</h2>
           <span>{queue.length}</span>
+          <button className="premium-queue-close" aria-label="Fechar fila" onClick={() => setQueueOpen(false)}><X size={20} /></button>
         </div>
 
         {queue.length === 0 ? (
@@ -521,7 +550,7 @@ export default function KaraokeApp() {
           </div>
         ))}
 
-        <div className="queue-decoration">
+        <div className="queue-decoration premium-queue-decoration">
           <span>KANTOU</span>
           <p>Uma noite.<br />Infinitas vozes.</p>
         </div>

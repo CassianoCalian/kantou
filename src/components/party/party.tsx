@@ -2,12 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Brand } from "@/components/brand/brand";
 import {
   Users, Mic, Music, Search, Plus, Play,
   X, ArrowLeft, Copy, Monitor, LogOut, Wifi
 } from "lucide-react";
 import QRCode from "qrcode";
 import SmartPlayer from "./smart-player";
+import ShowResult, { type ShowResultData } from "./show-result";
+import PhotoBooth from "./photo-booth";
+import { unlockShowAudio } from "./show-sounds";
 import PartyCatalog from "./party-catalog";
 import StageManager from "./stage-manager";
 import VoiceLab from "./voice-lab";
@@ -46,6 +50,7 @@ export default function Party() {
   const [error, setError] = useState("");
 
   const [tvMode, setTvMode] = useState(false);
+  const [showResult, setShowResult] = useState<ShowResultData | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const host = session?.role === "host";
 
@@ -56,6 +61,7 @@ export default function Party() {
           window.location.search
         ).get("code");
 
+        if (window.matchMedia("(max-width: 760px)").matches || new URLSearchParams(window.location.search).has("join")) setMode("join");
         if (incoming) {
           setCode(incoming.toUpperCase());
           setMode("join");
@@ -425,6 +431,7 @@ export default function Party() {
       }
 
       let analysisMessage = "";
+      let scoreSaved = false;
 
       if (
         completedQueue &&
@@ -457,20 +464,34 @@ export default function Party() {
 
             if (saved.error) throw saved.error;
 
-            if (saved.data) {
-              analysisMessage =
-                ` Estabilidade vocal: ${voiceResult.stability}%.`;
-            }
+            scoreSaved = saved.data === true;
           }
         } catch {
-          analysisMessage =
-            " A musica avancou, mas a analise nao foi salva.";
+          scoreSaved = false;
         }
+
+        analysisMessage = scoreSaved
+          ? ` Estabilidade vocal: ${voiceResult.stability}%.`
+          : " A música avançou, mas a análise não foi salva.";
       }
 
       if (action === "kantou_next_song") {
         if (typeof args.p_expected_queue_id === "string") {
           voiceSession.reset(args.p_expected_queue_id);
+        }
+      }
+
+      if (completedQueue) {
+        const finished = queue.find(song => song.id === completedQueue);
+
+        if (finished) {
+          setShowResult({
+            queueId: completedQueue,
+            title: finished.song_title,
+            singer: members.find(member => member.id === finished.member_id)?.display_name || "Participante",
+            score: voiceResult?.stability ?? null,
+            saved: scoreSaved
+          });
         }
       }
 
@@ -570,6 +591,8 @@ export default function Party() {
     setQueue([]);
     setMembers([]);
     setPlayback(null);
+    setShowResult(null);
+    voiceSession.reset();
     setConnected(false);
     setMessage("");
     setError("");
@@ -613,13 +636,13 @@ export default function Party() {
   }
 
   return (
-    <main className={"party-shell" + (tvMode ? " party-tv-mode" : "")}>
+    <main onPointerDownCapture={() => { if (host) void unlockShowAudio(); }} className={"party-shell" + (tvMode ? " party-tv-mode" : "") + (session && !host ? " party-guest" : "")}>
       <header className="party-header">
         <Link href="/" className="party-back">
           <ArrowLeft size={18} /> Início
         </Link>
 
-        <div className="party-brand">KANTOU<span> PARTY</span></div>
+        <Brand />
 
         {session && (
           <span className="party-connection">
@@ -811,7 +834,7 @@ export default function Party() {
 
                 <section className="party-card">
                   <span className="party-eyebrow">KANTOU MUSIC</span>
-                  <h2>Escolha sua música</h2>
+                  <h2 id="guest-search">Escolha sua música</h2>
 
                   <PartyCatalog
                     disabled={searching || busy}
@@ -876,6 +899,20 @@ export default function Party() {
               </div>
 
               <aside className="party-column">
+                {host && showResult && (
+                  <ShowResult
+                    key={showResult.queueId}
+                    result={showResult}
+                    onClose={() => setShowResult(null)}
+                  />
+                )}
+
+                {host && (
+                  <PhotoBooth
+                    singer={showResult?.singer || (current ? singer(current.member_id) : "Estrela da noite")}
+                    title={showResult?.title || current?.song_title || "KANTOU Show"}
+                  />
+                )}
                 {host && room && (
                   <StageManager
                     room={room}

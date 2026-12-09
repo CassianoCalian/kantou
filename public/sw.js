@@ -1,4 +1,4 @@
-const CACHE = "kantou-static-v1";
+const CACHE = "kantou-static-v2";
 
 const STATIC_FILES = [
   "/kantou-192.png",

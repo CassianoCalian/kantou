@@ -1,16 +1,20 @@
 import InstallApp from "@/components/layout/install-app";
 import type { Metadata } from "next";
-import { Geist, Cormorant_Garamond } from "next/font/google";
+import { Manrope, Montserrat } from "next/font/google";
 import "./globals.css";
+import "./luxury.css";
+import "./premium.css";
+import "./show.css";
+import "./finale.css";
 
-const sans = Geist({
+const sans = Manrope({
   subsets: ["latin"],
   variable: "--font-interface",
 });
 
-const display = Cormorant_Garamond({
+const display = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["600", "700", "800"],
   variable: "--font-display",
 });
 
@@ -21,8 +25,8 @@ export const metadata: Metadata = {
   applicationName: "KANTOU",
   authors: [{ name: "Cassiano Calian" }],
   icons: {
-    icon: "/kantou-icon.svg",
-    apple: "/kantou-icon.svg"
+    icon: "/kantou-192.png",
+    apple: "/kantou-192.png"
   }
 };
 

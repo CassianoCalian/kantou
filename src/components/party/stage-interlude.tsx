@@ -1,6 +1,7 @@
 "use client";
 
-import { Mic, Music2 } from "lucide-react";
+import Image from "next/image";
+import { Music2, Sparkles } from "lucide-react";
 
 export default function StageInterlude({
   title,
@@ -10,18 +11,19 @@ export default function StageInterlude({
   singer: string;
 }) {
   return (
-    <div
-      className="kantou-interlude"
-      role="status"
-      aria-live="polite"
-    >
-      <div className="kantou-interlude-orbit">
-        <Mic size={48} />
-      </div>
+    <div className="kantou-interlude show-interlude" role="status">
+      <Image
+        src="/kantou-transparent.webp"
+        width={180}
+        height={180}
+        alt="KANTOU"
+        className="show-logo"
+        unoptimized
+      />
 
-      <span>APRESENTACAO CONCLUIDA</span>
-
-      <h1>O palco foi seu.</h1>
+      <Sparkles size={30} />
+      <span>APRESENTAÇÃO CONCLUÍDA</span>
+      <h1>Você brilhou!</h1>
 
       <div className="kantou-interlude-song">
         <Music2 size={20} />
@@ -29,8 +31,7 @@ export default function StageInterlude({
       </div>
 
       <p>{singer}</p>
-
-      <small>Aguardando a proxima apresentacao.</small>
+      <small>Aguardando a próxima apresentação.</small>
     </div>
   );
 }

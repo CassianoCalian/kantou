@@ -1,0 +1,230 @@
+html {
+  background: #09060f;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #09060f;
+}
+
+.show-finale {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%,#51236d,transparent 65%),
+    linear-gradient(145deg,#1d102c,#09060f);
+  color: #fff5e3;
+  border: 1px solid #e3bb6566;
+  min-height: 420px;
+}
+
+.show-finale > :not(.finale-light):not(.finale-fog) {
+  position: relative;
+  z-index: 2;
+}
+
+.show-finale .show-close,
+.show-finale .finale-sound {
+  position: absolute;
+  top: 12px;
+  z-index: 6;
+  background: #100919;
+  color: #ffe3a0;
+  border: 1px solid #e3bb6540;
+  border-radius: 50%;
+  padding: 9px;
+}
+
+.show-finale .finale-sound {
+  left: 12px;
+}
+
+.show-finale .show-logo {
+  background: transparent;
+  border: 0;
+  width: 145px;
+  filter: drop-shadow(0 5px 20px #b158e64a);
+}
+
+.finale-light {
+  position: absolute;
+  inset: -20% -10%;
+  pointer-events: none;
+  z-index: 0;
+  background: conic-gradient(
+    from 155deg at 50% 0%,
+    transparent 0deg,
+    #ffe4a52b 15deg,
+    transparent 30deg
+  );
+  animation: finale-light 5s ease-in-out infinite alternate;
+}
+
+.finale-light-two {
+  animation-direction: alternate-reverse;
+  animation-duration: 7s;
+}
+
+.finale-fog {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 80%,#c5a5df30,transparent 42%),
+    radial-gradient(ellipse at 85% 70%,#a985d535,transparent 45%);
+  animation: finale-fog 8s ease-in-out infinite alternate;
+}
+
+.finale-score-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 190px;
+}
+
+.finale-orbit {
+  position: absolute;
+  inset: 0;
+  border: 3px solid #dcb15b25;
+  border-top-color: #ffe4a5;
+  border-radius: 50%;
+  animation: finale-spin .9s linear infinite;
+}
+
+.finale-score {
+  position: relative;
+  background: radial-gradient(circle,#4a225f,#100919);
+  box-shadow: 0 0 35px #dcb15b40;
+}
+
+.finale-score strong {
+  color: #ffe4a5;
+  font-size: 72px;
+  font-weight: 800;
+}
+
+.is-revealed .finale-orbit {
+  animation: none;
+  border-color: #e8bf70;
+  box-shadow: 0 0 30px #dcb15b55;
+}
+
+.is-revealed .finale-score {
+  animation: finale-pop .65s ease-out both;
+}
+
+.finale-celebration {
+  color: #ffe3a0;
+}
+
+.finale-stars {
+  position: absolute;
+  inset: -150px -120px;
+  pointer-events: none;
+}
+
+.finale-stars span {
+  position: absolute;
+  font-size: 19px;
+  color: #ffe4a5;
+  animation: finale-star 1.3s ease-out both;
+}
+
+.finale-suspense {
+  animation: finale-pulse .65s ease-in-out infinite alternate;
+}
+
+.show-photo-panel,
+.show-photo-preview,
+.show-camera-frame,
+.show-interlude {
+  background-color: #100919;
+  color: #fff5e3;
+}
+
+@keyframes finale-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes finale-light {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(14deg); }
+}
+
+@keyframes finale-fog {
+  from { transform: translateX(-4%); }
+  to { transform: translateX(4%); }
+}
+
+@keyframes finale-pop {
+  0% { transform: scale(.92); }
+  45% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes finale-star {
+  0% { opacity: 0; transform: scale(.3); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-40px) scale(1.4); }
+}
+
+@keyframes finale-pulse {
+  from { opacity: .5; }
+  to { opacity: 1; }
+}
+
+@media (max-width:760px) {
+  .finale-light,
+  .finale-fog {
+    animation: none;
+  }
+
+  .finale-score-wrap {
+    width: 165px;
+    height: 165px;
+  }
+
+  .finale-score strong {
+    font-size: 60px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .show-finale *,
+  .show-finale {
+    animation: none !important;
+  }
+}
+.finale-funny-phrase {
+  width: 100%;
+  max-width: 560px;
+  padding: 12px 8px;
+  font-size: clamp(20px, 3vw, 32px);
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  color: #ffe4a5;
+  text-shadow: 0 2px 18px #e8bf7040;
+  animation: kantou-phrase-enter .65s
+    cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes kantou-phrase-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale-funny-phrase {
+    animation: none;
+  }
+}
