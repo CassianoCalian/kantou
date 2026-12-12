@@ -9,6 +9,8 @@ type YTPlayer = {
   unMute(): void;
   setVolume(volume: number): void;
   getPlayerState(): number;
+  getCurrentTime(): number;
+  getDuration(): number;
 };
 
 type YTApi = {
@@ -119,6 +121,14 @@ export default function SmartPlayer({
   useEffect(() => {
     let disposed = false;
     let ended = false;
+    let hasPlayed = false;
+
+    function finishPlayback() {
+      if (disposed || ended) return;
+      ended = true;
+      console.info("[KANTOU] Musica finalizada");
+      callback.current();
+    }
     let player: YTPlayer | undefined;
 
     const parent = container.current;
@@ -155,13 +165,11 @@ export default function SmartPlayer({
             playbackCallback.current?.(event.data === 1);
 
             if (event.data === 1) {
+              hasPlayed = true;
               setBlocked(false);
             }
 
-            if (event.data === 0 && !ended) {
-              ended = true;
-              callback.current();
-            }
+            if (event.data === 0) finishPlayback();
           },
 
           onAutoplayBlocked: () => {
@@ -194,8 +202,34 @@ export default function SmartPlayer({
       }
     });
 
+    const endMonitor = window.setInterval(() => {
+      if (disposed || ended || !playerRef.current) return;
+
+      try {
+        const state = playerRef.current.getPlayerState();
+
+        if (state === 1) hasPlayed = true;
+
+        const duration = playerRef.current.getDuration();
+        const position = playerRef.current.getCurrentTime();
+
+        const reachedEnd =
+          duration > 0 &&
+          position >= duration - 0.35 &&
+          state !== 1 &&
+          state !== 3;
+
+        if (hasPlayed && (state === 0 || reachedEnd)) {
+          finishPlayback();
+        }
+      } catch {
+        // Player ainda indisponivel.
+      }
+    }, 500);
+
     return () => {
       disposed = true;
+      window.clearInterval(endMonitor);
       playbackCallback.current?.(false);
       playerRef.current = null;
 

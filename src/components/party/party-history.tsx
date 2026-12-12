@@ -119,7 +119,16 @@ export default function PartyHistory({
                 </div>
                 <div className="kantou-score">
                   {item.final_score !== null
-                    ? <strong>{item.final_score}</strong>
+                    ? <>
+    <strong>{item.final_score}</strong>
+    <small>
+        {item.evaluation_method === "party_fun_v1"
+            ? "Nota recreativa"
+            : item.evaluation_method === "local_vocal_stability_v1"
+                ? "Estabilidade vocal"
+                : "Nota musical"}
+    </small>
+</>
                     : item.stability_score !== null
                       ? <>
                           <strong>{item.stability_score}%</strong>
@@ -137,8 +146,8 @@ export default function PartyHistory({
         <>
           {!ranking.length && (
             <p>
-              Ainda nao existem avaliacoes melodicas completas.
-              Nenhuma nota sera inventada.
+              Ainda nao existem notas registradas.
+              Cante para participar do ranking da festa!
             </p>
           )}
 
@@ -154,7 +163,7 @@ export default function PartyHistory({
               </div>
               <div className="kantou-score">
                 <strong>{item.average_score}</strong>
-                <small>Media</small>
+                <small>Media da festa</small>
               </div>
             </article>
           ))}

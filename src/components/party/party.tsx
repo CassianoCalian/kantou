@@ -43,6 +43,7 @@ export default function Party() {
   const [qr, setQr] = useState("");
   const [invite, setInvite] = useState("");
   const [busy, setBusy] = useState(false);
+  const [pendingFinish, setPendingFinish] = useState<string | null>(null);
   const [searching, setSearching] = useState(false);
   const [connected, setConnected] = useState(false);
   const [ready, setReady] = useState(false);
@@ -485,12 +486,24 @@ export default function Party() {
         const finished = queue.find(song => song.id === completedQueue);
 
         if (finished) {
+          const historyResult = await supabase.rpc(
+            "kantou_history",
+            { p_room_id: roomId }
+          );
+
+          const recorded = historyResult.data?.find(
+            item =>
+              item.song_title === finished.song_title &&
+              item.member_id === finished.member_id &&
+              item.status === "completed"
+          );
           setShowResult({
             queueId: completedQueue,
             title: finished.song_title,
             singer: members.find(member => member.id === finished.member_id)?.display_name || "Participante",
-            score: voiceResult?.stability ?? null,
-            saved: scoreSaved
+            score: recorded?.final_score ?? null,
+            method: recorded?.evaluation_method ?? null,
+            saved: recorded?.final_score != null
           });
         }
       }
@@ -519,6 +532,37 @@ export default function Party() {
       "Sua música foi adicionada à fila!"
     );
   }
+
+  useEffect(() => {
+    if (!showResult) return;
+    const timer = window.setTimeout(
+      () => setShowResult(null),
+      Math.max(room?.results_seconds ?? 8, 8) * 1000
+    );
+    return () => window.clearTimeout(timer);
+  }, [showResult, room?.results_seconds]);
+
+  useEffect(() => {
+    if (!pendingFinish || busy || !session || !host) return;
+
+    if (playback?.queue_id !== pendingFinish) {
+      setPendingFinish(null);
+      return;
+    }
+
+    setPendingFinish(null);
+
+    console.info("[KANTOU] Registrando resultado:", pendingFinish);
+
+    void command(
+      "kantou_next_song",
+      {
+        p_expected_queue_id: pendingFinish,
+        p_skipped: false
+      },
+      "Apresentacao concluida."
+    );
+  });
 
   function next(skipped: boolean) {
     void command(
@@ -555,7 +599,6 @@ export default function Party() {
     if (
       !host ||
       !room?.stage_device_id ||
-      !room.auto_advance ||
       room.status !== "active" ||
       !playback?.queue_id ||
       playback.state !== "ended" ||
@@ -763,6 +806,14 @@ export default function Party() {
                             <p>Apresentacao no palco externo.</p>
                             <small>Controle a festa por aqui.</small>
                           </div>
+                        ) : showResult ? (
+                          <div className="party-stage-empty">
+                            <ShowResult
+                              key={showResult.queueId}
+                              result={showResult}
+                              onClose={() => setShowResult(null)}
+                            />
+                          </div>
                         ) : current ? (
                           <SmartPlayer
                             key={current.id}
@@ -774,11 +825,7 @@ export default function Party() {
                               voiceSession.playback(current.id, playing);
                             }}
                             onEnded={() => {
-                              if (room?.auto_advance) {
-                                next(false);
-                              } else {
-                                setMessage("Apresentacao concluida. Avance quando desejar.");
-                              }
+                              setPendingFinish(current.id);
                             }}
                           />
                         ) : (
@@ -899,13 +946,7 @@ export default function Party() {
               </div>
 
               <aside className="party-column">
-                {host && showResult && (
-                  <ShowResult
-                    key={showResult.queueId}
-                    result={showResult}
-                    onClose={() => setShowResult(null)}
-                  />
-                )}
+                
 
                 {host && (
                   <PhotoBooth

@@ -4,10 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { Mic, Maximize, Monitor } from "lucide-react";
 import SmartPlayer from "./smart-player";
 import StageInterlude from "./stage-interlude";
+import ShowResult, { type ShowResultData } from "./show-result";
 import { ensureSession } from "@/lib/supabase-browser";
 import type { Database } from "@/types/database";
 
-type Snapshot = Database["public"]["Functions"]["kantou_stage_status"]["Returns"];
+type Snapshot = Database["public"]["Functions"]["kantou_stage_status"]["Returns"] & {
+  result?: ShowResultData | null;
+};
 
 type StageSession = {
   room_id: string;
@@ -265,6 +268,8 @@ export default function StageScreen() {
   }
 
   const current = snapshot?.current;
+  const [dismissedResult, setDismissedResult] = useState<string | null>(null);
+  const finale = snapshot?.result;
 
   const active = Boolean(
     hasLock &&
@@ -331,6 +336,12 @@ export default function StageScreen() {
             </button>
           </form>
         </section>
+      ) : active && finale && dismissedResult !== finale.queueId ? (
+        <ShowResult
+          key={finale.queueId}
+          result={finale}
+          onClose={() => setDismissedResult(finale.queueId)}
+        />
       ) : active && current &&
           snapshot?.playback.state === "ended" ? (
         <StageInterlude

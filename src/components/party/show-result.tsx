@@ -16,6 +16,7 @@ export type ShowResultData = {
   singer: string;
   score: number | null;
   saved: boolean;
+  method?: string | null;
 };
 
 export default function ShowResult({
@@ -168,8 +169,9 @@ export default function ShowResult({
           </div>
 
           <small>
-            Nota recreativa baseada na estabilidade da voz captada.
-            Não representa uma nota geral de afinação.
+            {result.method === "party_fun_v1"
+              ? "Nota sorteada para diversão. Sem análise vocal."
+              : "Avaliação de estabilidade vocal, não de afinação musical."}
           </small>
 
           {revealed && (
